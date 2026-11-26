@@ -1,5 +1,6 @@
 package org.EM.service;
 
+import org.EM.dto.EmployeeRequest;
 import org.EM.entity.Employee;
 import org.EM.repository.EmployeeRepository;
 import org.springframework.stereotype.Service;
@@ -21,6 +22,17 @@ public class EmployeeService {
     public Employee getEmployeeById(Long id){
         return employeeRepository.findById(id)
                 .orElseThrow();
+
+    }
+
+    public Employee createEmployee(EmployeeRequest employeeRequest){
+        Employee employee = new Employee();
+        employee.setName(employeeRequest.getName());
+        employee.setEmail(employeeRequest.getEmail());
+        employee.setDesignation(employeeRequest.getDesignation());
+        employee.setSalary(employeeRequest.getSalary());
+        return employeeRepository.save(employee);
+
 
     }
 }
