@@ -23,4 +23,11 @@ public class GlobalExceptionHandler {
         }
         return new ErrorResponse(LocalDateTime.now(), HttpStatus.BAD_REQUEST.value(),"Validation failed" ,errors);
     }
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ErrorResponse handleResourceNotFound (ResourceNotFoundException resourceNotFoundException){
+      return new ErrorResponse(
+              LocalDateTime.now(),HttpStatus.NOT_FOUND.value(), resourceNotFoundException.getMessage(),null
+      );
+
+    }
 }

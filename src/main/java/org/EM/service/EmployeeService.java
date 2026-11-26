@@ -2,6 +2,7 @@ package org.EM.service;
 
 import org.EM.dto.EmployeeRequest;
 import org.EM.entity.Employee;
+import org.EM.exception.ResourceNotFoundException;
 import org.EM.repository.EmployeeRepository;
 import org.springframework.stereotype.Service;
 import java.util.List;
@@ -20,7 +21,7 @@ public class EmployeeService {
 
     public Employee getEmployeeById(Long id){
         return employeeRepository.findById(id)
-                .orElseThrow();
+                .orElseThrow(()-> new ResourceNotFoundException("Employee not found with id: "+id));
 
     }
 
