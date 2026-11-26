@@ -1,5 +1,6 @@
 package org.EM.controller;
 
+import org.EM.dto.EmployeeRequest;
 import org.EM.entity.Employee;
 import org.EM.service.EmployeeService;
 import org.springframework.web.bind.annotation.*;
@@ -24,10 +25,21 @@ public class EmployeeController {
     public Employee getEmployeeById(@PathVariable Long id){
         return employeeService.getEmployeeById(id);
     }
-//    @PostMapping
-//    public String addEmployees(@RequestBody Employee employee){
-//        return employeeService.createEmployee(employee)
-//    }
+
+    @PostMapping
+    public Employee createEmployee(@RequestBody EmployeeRequest employeeRequest){
+        return employeeService.createEmployee(employeeRequest);
+    }
+
+    @PutMapping("/{id}")
+    public Employee updateEmployee(@PathVariable Long id, @RequestBody  EmployeeRequest employeeRequest){
+        return employeeService.updateEmployee(id,employeeRequest);
+    }
+
+    @DeleteMapping("/{id}")
+    public void deleteEmployee(@PathVariable Long id){
+        employeeService.deleteEmployee(id);
+    }
 
 
 
