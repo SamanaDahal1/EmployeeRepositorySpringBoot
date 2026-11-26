@@ -1,5 +1,11 @@
 package org.EM;
 
-public class EMApplication {
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+@SpringBootApplication
+public class EMApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(EMApplication.class,args);
+    }
 }
