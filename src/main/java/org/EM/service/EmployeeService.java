@@ -3,6 +3,7 @@ package org.EM.service;
 import org.EM.dto.EmployeeRequest;
 import org.EM.entity.Employee;
 import org.EM.repository.EmployeeRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -32,7 +33,15 @@ public class EmployeeService {
         employee.setDesignation(employeeRequest.getDesignation());
         employee.setSalary(employeeRequest.getSalary());
         return employeeRepository.save(employee);
-
-
     }
+
+    public Employee updateEmployee(Long id,EmployeeRequest employeeRequest){
+        Employee employee =getEmployeeById(id);
+        employee.setName(employeeRequest.getName());
+        employee.setEmail(employeeRequest.getEmail());
+        employee.setDesignation(employeeRequest.getDesignation());
+        employee.setSalary(employeeRequest.getSalary());
+        return employeeRepository.save(employee);
+    }
+
 }
