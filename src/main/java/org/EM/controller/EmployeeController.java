@@ -1,5 +1,6 @@
 package org.EM.controller;
 
+import jakarta.validation.Valid;
 import org.EM.dto.EmployeeRequest;
 import org.EM.entity.Employee;
 import org.EM.service.EmployeeService;
@@ -27,12 +28,12 @@ public class EmployeeController {
     }
 
     @PostMapping
-    public Employee createEmployee(@RequestBody EmployeeRequest employeeRequest){
+    public Employee createEmployee(@Valid @RequestBody EmployeeRequest employeeRequest){
         return employeeService.createEmployee(employeeRequest);
     }
 
     @PutMapping("/{id}")
-    public Employee updateEmployee(@PathVariable Long id, @RequestBody  EmployeeRequest employeeRequest){
+    public Employee updateEmployee(@PathVariable Long id, @Valid @RequestBody  EmployeeRequest employeeRequest){
         return employeeService.updateEmployee(id,employeeRequest);
     }
 
