@@ -3,6 +3,8 @@ package org.EM.controller;
 import jakarta.validation.Valid;
 import org.EM.dto.EmployeeRequest;
 import org.EM.entity.Employee;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.HttpStatus;
 import org.EM.service.EmployeeService;
 import org.springframework.web.bind.annotation.*;
 
@@ -28,8 +30,9 @@ public class EmployeeController {
     }
 
     @PostMapping
-    public Employee createEmployee(@Valid @RequestBody EmployeeRequest employeeRequest){
-        return employeeService.createEmployee(employeeRequest);
+    public ResponseEntity<Employee> createEmployee(@Valid @RequestBody EmployeeRequest employeeRequest){
+        Employee employee=employeeService.createEmployee(employeeRequest);
+        return ResponseEntity.status(HttpStatus.CREATED).body(employee);
     }
 
     @PutMapping("/{id}")
