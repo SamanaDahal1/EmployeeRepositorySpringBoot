@@ -20,8 +20,9 @@ public class EmployeeController {
     }
 
     @GetMapping
-    public List<Employee> getAllEmployees(){
-        return employeeService.getAllEmployees();
+    public ResponseEntity<List<Employee>> getAllEmployees(){
+        List<Employee>employee =employeeService.getAllEmployees();
+        return ResponseEntity.ok(employee);
     }
 
     @GetMapping("/{id}")
@@ -44,7 +45,6 @@ public class EmployeeController {
     public void deleteEmployee(@PathVariable Long id){
         employeeService.deleteEmployee(id);
     }
-
 
 
 
