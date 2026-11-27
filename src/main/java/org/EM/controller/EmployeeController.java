@@ -38,8 +38,9 @@ public class EmployeeController {
     }
 
     @PutMapping("/{id}")
-    public Employee updateEmployee(@PathVariable Long id, @Valid @RequestBody  EmployeeRequest employeeRequest){
-        return employeeService.updateEmployee(id,employeeRequest);
+    public ResponseEntity<Employee> updateEmployee(@PathVariable Long id, @Valid @RequestBody  EmployeeRequest employeeRequest){
+        Employee employee=employeeService.updateEmployee(id,employeeRequest);
+        return ResponseEntity.ok(employee);
     }
 
     @DeleteMapping("/{id}")
